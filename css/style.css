@@ -1,0 +1,101 @@
+/* --- 1. MOBILE-FIRST BASE STYLES --- */
+body {
+    background-color: #dedede;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 15px;
+}
+
+h1 {
+    text-align: center;
+}
+
+/* Base Paragraph Styling */
+p {
+    font-size: 1.2rem;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* Responsive Images */
+img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Mobile View: One column grid with 10px gap */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+figure {
+    background-color: #fff;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+figcaption {
+    text-align: center;
+    padding-top: 10px;
+    font-weight: bold;
+}
+
+/* --- 2. TABLET VIEW (772px) --- */
+@media screen and (min-width: 772px) {
+    .grid {
+        grid-template-columns: 1fr 1fr; /* Two columns */
+    }
+
+    figure {
+        border-radius: 50%; /* Circular shape */
+        overflow: hidden; /* Ensures image fits circle */
+        border: 4px solid #fff;
+    }
+
+    /* Set last figure to take up both columns */
+    figure:last-child {
+        grid-column: 1 / span 2;
+        border-radius: 0; /* Optional: reset circle for spanned element */
+    }
+}
+
+/* --- 3. LARGE SCREEN VIEW (992px) --- */
+@media screen and (min-width: 992px) {
+    .grid {
+        grid-template-columns: 1fr 1fr 1fr; /* Three columns */
+    }
+
+    figure {
+        border-radius: 0; /* Remove circular shape */
+    }
+
+    /* Set every third figure to take up both columns */
+    figure:nth-child(3n) {
+        grid-column: span 2;
+    }
+}
+
+/* --- 4. PREFERS-REDUCED-MOTION --- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto; /* Remove smooth scrolling */
+    }
+}
+
+/* --- 5. PREFERS-COLOR-SCHEME (DARK MODE) --- */
+@media (prefers-color-scheme: dark) {
+    figure {
+        background-color: #333333; /* Dark background */
+        color: #ffffcc; /* Lighter yellowish font */
+        border-color: #000000; /* Black border */
+    }
+    
+    body {
+        background-color: #1a1a1a;
+        color: #f0f0f0;
+    }
+}
